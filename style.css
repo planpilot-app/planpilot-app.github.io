@@ -1,0 +1,206 @@
+/* PlanPilot – Website. Farben aus dem App-Symbol, Muster wie in der App (Streifen = fällt aus, Punkte = geändert). */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --night: #021153;
+  --navy: #03186f;
+  --royal: #0628ae;
+  --ink: #06125c;
+  --mist: #f0f2fe;
+  --lilac: #d3d9fb;
+  --periwinkle: #b3c4fd;
+  --amber: #fea11b;
+  --cancel: #c8323b;
+  --display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --text: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --measure: 66ch;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--text);
+}
+
+a { color: var(--royal); text-underline-offset: 0.18em; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; }
+h2 { font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+/* Kopfzeile */
+.top { background: var(--night); color: #fff; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1rem; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 0.7rem; color: #fff; text-decoration: none; font: 800 1.35rem/1 var(--display); }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+.brand:hover { color: #fff; }
+.top nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.top nav a { color: var(--periwinkle); text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current="page"] { color: #fff; text-decoration: underline; }
+
+/* Startseite: Kopf mit dem Wochenplan */
+.hero { background: var(--night); color: #fff; padding: 2.5rem 0 4.5rem; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3.5rem; align-items: center; }
+.hero h1 { font-size: clamp(2.4rem, 5.2vw, 4rem); font-weight: 800; letter-spacing: -0.025em; max-width: 13ch; }
+.hero .lead { color: var(--periwinkle); font-size: 1.2rem; max-width: 34ch; margin-top: 1.4rem; }
+.hero .facts { color: #fff; margin-top: 1.6rem; max-width: 36ch; }
+
+.week {
+  background: var(--mist);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 2rem repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  box-shadow: 0 0 0 6px rgba(179, 196, 253, 0.18);
+}
+.week { font-family: var(--display); }
+.week .day { text-align: center; font-size: 0.8rem; line-height: 1.25; padding-bottom: 0.35rem; }
+.week .day b { display: block; font-size: 0.95rem; }
+.week .today { background: var(--lilac); border-radius: 8px; padding-top: 0.25rem; }
+.week .nr { font: 700 0.95rem/1 var(--display); align-self: center; text-align: center; }
+.cell {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.45rem 0.5rem;
+  min-height: 3.4rem;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  border: 1px solid var(--lilac);
+}
+.cell b { display: block; font: 700 0.98rem/1.2 var(--display); }
+.cell.empty { background: transparent; border-style: dashed; }
+.cell.cancel {
+  border-color: #efb7bb;
+  background: repeating-linear-gradient(135deg, #fbe7e8 0 6px, #f3c4c7 6px 8px);
+  text-decoration: line-through;
+}
+.cell.cancel span { color: var(--cancel); font-weight: 700; text-decoration: none; display: inline-block; }
+.cell.change {
+  border-color: var(--periwinkle);
+  background-color: #e9edfe;
+  background-image: radial-gradient(circle, #9fb2f6 1.3px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+.cell.change span { color: var(--cancel); font-weight: 700; }
+.cell.extra { background: #fff3df; border-color: var(--amber); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin-top: 1rem; color: var(--periwinkle); font-size: 0.92rem; }
+.legend i { display: inline-block; width: 1.1rem; height: 1.1rem; border-radius: 4px; vertical-align: -0.2rem; margin-right: 0.45rem; }
+.legend .l-cancel { background: repeating-linear-gradient(135deg, #fbe7e8 0 4px, #f3c4c7 4px 6px); }
+.legend .l-change { background: #e9edfe radial-gradient(circle, #9fb2f6 1.2px, transparent 1.4px) 0 0 / 6px 6px; }
+.legend .l-extra { background: #fff3df; border: 2px solid var(--amber); }
+
+/* Abschnitte */
+.section { padding: 4rem 0; }
+.section + .section { padding-top: 0; }
+.section h2 { margin-bottom: 1.6rem; }
+
+.features { display: grid; grid-template-columns: 11rem minmax(0, var(--measure)); gap: 0; margin: 0; }
+.features dt { font: 700 1.15rem/1.4 var(--display); padding: 1rem 1.5rem 1rem 0; border-top: 2px solid var(--lilac); }
+.features dd { margin: 0; padding: 1rem 0; border-top: 2px solid var(--lilac); }
+
+.prose { max-width: var(--measure); }
+.prose h3 { margin: 1.8rem 0 0.6rem; }
+
+.genuine {
+  max-width: var(--measure);
+  border-left: 6px solid var(--amber);
+  background: #fff;
+  padding: 1.4rem 1.6rem;
+  border-radius: 0 12px 12px 0;
+}
+.genuine h2 { font-size: 1.5rem; margin-bottom: 0.8rem; }
+.genuine p:last-child { margin-bottom: 0; }
+
+/* Herunterladen */
+.button {
+  display: inline-block;
+  background: var(--amber);
+  color: var(--night);
+  font: 700 1.1rem/1 var(--display);
+  padding: 0.95rem 1.5rem;
+  border-radius: 12px;
+  text-decoration: none;
+}
+.button:hover { background: #ffb84a; color: var(--night); }
+.hero .button { margin-top: 0.6rem; }
+.download { max-width: var(--measure); }
+.download .meta { color: #3a4689; margin-top: -0.3rem; }
+.download h3 { margin: 1.8rem 0 0.6rem; }
+.download ol { padding-left: 1.3rem; margin: 0; }
+.download li { margin-bottom: 0.5rem; }
+.hash { font-family: var(--display); font-size: 0.9rem; word-break: break-all; background: var(--mist); padding: 0.6rem 0.8rem; border-radius: 8px; }
+
+/* Rechtstexte */
+.doc { padding: 3rem 0 4rem; }
+.doc h1 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; }
+.doc .asof { color: #3a4689; margin: 0.6rem 0 2.4rem; font-family: var(--display); }
+.doc article { max-width: var(--measure); }
+.doc h2 { font-size: 1.5rem; margin: 2.6rem 0 0.8rem; }
+.doc ul { padding-left: 1.2rem; margin: 0 0 1em; }
+.doc li { margin-bottom: 0.55rem; }
+.doc li ul { margin-top: 0.45rem; }
+
+/* Noch einzutragende Angaben */
+.fehlt { background: #fff3df; color: var(--ink); border-bottom: 2px dashed var(--amber); padding: 0 0.2em; }
+
+/* Fußzeile */
+.foot { background: var(--night); color: var(--periwinkle); padding: 2.4rem 0; font-size: 0.95rem; }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+.foot a { color: #fff; }
+.foot p { margin: 0; max-width: 52ch; }
+.foot nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+
+@media (max-width: 880px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+  .features { grid-template-columns: 1fr; }
+  .features dt { padding-bottom: 0.2rem; }
+  .features dd { border-top: 0; padding-top: 0; }
+}
+@media (max-width: 560px) {
+  .week { grid-template-columns: 1.6rem repeat(3, minmax(0, 1fr)); padding: 0.7rem; }
+  .week .d4, .week .d5 { display: none; }
+  .hero { padding-bottom: 3rem; }
+}

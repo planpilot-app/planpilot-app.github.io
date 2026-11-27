@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlanPilot – Vertretungsplan für Android</title>
+  <meta name="description" content="PlanPilot zeigt den Vertretungsplan deiner Schule von stundenplan24.de übersichtlich auf Android und meldet sich bei Änderungen. Kostenlos, ohne Werbung, ohne eigenen Server.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="logo.svg" alt="" width="40" height="40">PlanPilot</a>
+      <nav aria-label="Seiten">
+        <a href="#funktionen">Funktionen</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Der Vertretungsplan deiner Schule auf einen Blick.</h1>
+          <p class="lead">PlanPilot liest die Pläne von stundenplan24.de und meldet sich, wenn eine Stunde ausfällt, verlegt wird oder dazukommt.</p>
+          <p class="facts">Für Android. Kostenlos, ohne Werbung und ohne eigenen Server.</p>
+          <p><a class="button" href="#download">PlanPilot herunterladen</a></p>
+        </div>
+        <div>
+          <div class="week" role="img" aria-label="Beispielwoche in PlanPilot: Am Dienstag entfällt Deutsch in der 2. Stunde, am Mittwoch findet Englisch in Raum 211 statt, dazu kommt eine AG als Zusatzstunde, am Freitag entfällt Mathematik in der 3. Stunde.">
+            <div aria-hidden="true"></div>
+            <div class="day d1" aria-hidden="true">Mo<b>30.11.</b></div>
+            <div class="day d2" aria-hidden="true">Di<b>1.12.</b></div>
+            <div class="day d3 today" aria-hidden="true">Mi<b>2.12.</b></div>
+            <div class="day d4" aria-hidden="true">Do<b>3.12.</b></div>
+            <div class="day d5" aria-hidden="true">Fr<b>4.12.</b></div>
+
+            <div class="nr" aria-hidden="true">1</div>
+            <div class="cell d1" aria-hidden="true"><b>MA</b>104</div>
+            <div class="cell d2" aria-hidden="true"><b>BIO</b>112</div>
+            <div class="cell d3" aria-hidden="true"><b>PH</b>206a</div>
+            <div class="cell d4" aria-hidden="true"><b>CH</b>214a</div>
+            <div class="cell d5" aria-hidden="true"><b>EN</b>06a</div>
+
+            <div class="nr" aria-hidden="true">2</div>
+            <div class="cell d1" aria-hidden="true"><b>MA</b>104</div>
+            <div class="cell cancel d2" aria-hidden="true"><b>DE</b><span>entfällt</span></div>
+            <div class="cell change d3" aria-hidden="true"><b>EN</b><span>211</span></div>
+            <div class="cell d4" aria-hidden="true"><b>MA</b>211a</div>
+            <div class="cell d5" aria-hidden="true"><b>GE</b>309b</div>
+
+            <div class="nr" aria-hidden="true">3</div>
+            <div class="cell d1" aria-hidden="true"><b>DE</b>210</div>
+            <div class="cell d2" aria-hidden="true"><b>GEO</b>105</div>
+            <div class="cell d3" aria-hidden="true"><b>KU</b>301</div>
+            <div class="cell d4" aria-hidden="true"><b>ETH</b>215b</div>
+            <div class="cell cancel d5" aria-hidden="true"><b>MA</b><span>entfällt</span></div>
+
+            <div class="nr" aria-hidden="true">4</div>
+            <div class="cell d1" aria-hidden="true"><b>EN</b>06a</div>
+            <div class="cell d2" aria-hidden="true"><b>SPO</b>TH1</div>
+            <div class="cell extra d3" aria-hidden="true"><b>AG</b>Aula</div>
+            <div class="cell d4" aria-hidden="true"><b>FR</b>317b</div>
+            <div class="cell empty d5" aria-hidden="true"></div>
+          </div>
+          <p class="legend" aria-hidden="true"><span><i class="l-cancel"></i>fällt aus</span><span><i class="l-change"></i>geändert</span><span><i class="l-extra"></i>Zusatzstunde</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="funktionen">
+      <div class="wrap">
+        <h2>Was PlanPilot kann</h2>
+        <dl class="features">
+          <dt>Plan</dt>
+          <dd>Stundenplan mit Vertretungen, Ausfällen und Zusatzstunden. Dazu die Pläne anderer Klassen, Lehrer und Räume.</dd>
+          <dt>Hinweise</dt>
+          <dd>Eine Meldung, sobald sich etwas ändert, eine Tagesübersicht und eine Live-Anzeige der aktuellen Stunde.</dd>
+          <dt>Aufgaben</dt>
+          <dd>Klassenarbeiten, Tests und Hausaufgaben im Kalender, mit Aufgabenliste und einer Frage am Abend, ob alles erledigt ist.</dd>
+          <dt>Widgets</dt>
+          <dd>Tagesplan, aktuelle Stunde, Änderungen und Aufgaben auf dem Startbildschirm, dazu ein Widget zum schnellen Anlegen.</dd>
+          <dt>Auf Wunsch</dt>
+          <dd>Schulweg mit Bus, Bahn oder Fahrrad, ein Wecker passend zur ersten Stunde (Beta) und der Abgleich zwischen deinen Geräten über dein Google Drive.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="daten">
+      <div class="wrap"><div class="prose">
+        <h2>Deine Daten</h2>
+        <p>PlanPilot hat keinen eigenen Server, keine Werbung und kein Tracking. Deine Daten bleiben auf deinem Gerät, außer du schaltest eine Funktion ein, die sie braucht. Einzelheiten stehen in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        <h3>Warum fragt PlanPilot bei der Anmeldung nach Google Drive?</h3>
+        <p>Für den Abgleich zwischen deinen Geräten legt PlanPilot seine Daten in einem versteckten Ordner in deinem eigenen Google Drive ab. PlanPilot sieht nur diesen Ordner, nicht deine anderen Dateien. Mit einem Sync-Passwort ist der Inhalt verschlüsselt, auch für Google nicht lesbar.</p>
+      </div></div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="wrap">
+        <div class="download">
+          <h2>PlanPilot herunterladen</h2>
+          <p><a class="button" href="download/PlanPilot-1.7.1.apk" download>PlanPilot 1.7.1 herunterladen</a></p>
+          <p class="meta">APK-Datei, 4,9 MB, für Android 8 oder neuer</p>
+          <h3>So installierst du PlanPilot</h3>
+          <ol>
+            <li>Lade die Datei auf deinem Android-Handy herunter und öffne sie.</li>
+            <li>Fragt Android, ob dein Browser Apps installieren darf, erlaube es für diesen einen Vorgang.</li>
+            <li>Tippe auf „Installieren“. Eine neue Version installierst du genauso über die alte; deine Daten bleiben erhalten.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <aside class="genuine">
+          <h2>Die echte App erkennen</h2>
+          <p>Lade PlanPilot nur von dieser Website herunter. Gib die Google-Freigabe nur im Anmeldedialog der App selbst, nie auf einer Webseite, die sich als PlanPilot ausgibt.</p>
+          <p>Wer es genau prüfen will: Die echte App ist mit diesem Zertifikat signiert (SHA-256):</p>
+          <p class="hash">27:3D:D1:27:FE:A0:F9:1A:63:A0:47:93:0B:95:DE:61:41:82:F5:BC:EC:1F:BE:B7:BE:20:35:37:38:33:A3:A1</p>
+          <p>Prüfsumme der Datei PlanPilot-1.7.1.apk (SHA-256):</p>
+          <p class="hash">fde3142f8458d4eef29587b1864de6af0e2dc61799dd4ab1c2b25a0480c53b42</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>PlanPilot ist ein privates, inoffizielles Projekt und steht in keiner Verbindung zu Indiware, Kannenberg Software oder deiner Schule. Kontakt: <a href="mailto:valentinguenzel@gmail.com">valentinguenzel@gmail.com</a></p>
+      <nav aria-label="Rechtliches">
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
